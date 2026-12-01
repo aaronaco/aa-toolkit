@@ -24,7 +24,7 @@ jobs:
       - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      - uses: astral-sh/setup-uv@v10.3.3
+      - uses: astral-sh/setup-uv@v10.4.0
         with:
           version-file: pyproject.toml
           python-version: ${{ matrix.python }}
@@ -45,7 +45,7 @@ jobs:
       - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      - uses: astral-sh/setup-uv@v10.3.3
+      - uses: astral-sh/setup-uv@v10.4.0
         with:
           version-file: pyproject.toml
       - run: uv python install
@@ -59,7 +59,7 @@ jobs:
       - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      - uses: astral-sh/setup-uv@v10.3.3
+      - uses: astral-sh/setup-uv@v10.4.0
         with:
           version-file: pyproject.toml
       - run: uv python install
@@ -73,7 +73,7 @@ jobs:
       - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      - uses: astral-sh/setup-uv@v10.3.3
+      - uses: astral-sh/setup-uv@v10.4.0
         with:
           version-file: pyproject.toml
       - run: uv python install
@@ -93,12 +93,12 @@ jobs:
         with:
           fetch-depth: 0 # the analysis needs git history to tell which code is new
           persist-credentials: false
-      - uses: astral-sh/setup-uv@v10.3.3
+      - uses: astral-sh/setup-uv@v10.4.0
         with:
           version-file: pyproject.toml
       - run: uv python install
       - run: uv sync --locked
       - run: uv run --locked pytest --cov=aa_cli --cov=aa_log --cov=aa_redact --cov=aa_settings --cov-report=xml
-      - uses: SonarSource/sonarqube-scan-action@v8.4.1
+      - uses: SonarSource/sonarqube-scan-action@v8.5.1
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
